@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Textile Online - متجر المفروشات والشراشف</title>
+    <meta name="description" content="متجر متخصص في بيع أجود أنواع شراشف الأسرة والمفروشات الفاخرة بأفضل الأسعار">
+    <!-- Favicon / Tab Logo -->
+    <link rel="icon" type="image/png" href="favicon.png">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&family=Outfit:wght@400;600&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Firebase Cloud Database SDKs for cross-device sync -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-database-compat.js"></script>
+    <!-- Supabase JavaScript SDK for PostgreSQL Cloud DB -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+    <!-- Splash / Welcome Screen -->
+    <div id="splashScreen" class="splash-screen">
+        <div class="splash-content">
+            <div class="splash-logo-wrapper">
+                <img src="logo.jpg" alt="Home Textile Online" class="splash-logo">
+            </div>
+            <h1 class="splash-title">Home Textile <span>Online</span></h1>
+            <p class="splash-subtitle">أهلاً وسهلاً بكم في متجرنا 🤍</p>
+            <div class="splash-loader">
+                <div class="splash-loader-bar"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toastNotification" class="toast-notification">
+        <i class="fa-solid fa-check-circle"></i>
+        <span id="toastMessage">تمت الإضافة للسلة</span>
+    </div>
+
+    <!-- Header / Navbar -->
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="#home" class="logo">
+                <img src="logo.jpg" alt="Home Textile Online Logo" class="logo-img">
+                <span class="logo-text">Home Textile <span>Online</span></span>
+            </a>
+
+            <nav class="nav-menu" id="navMenu">
+                <a href="#home" class="nav-link active" data-nav="home"><i class="fa-solid fa-house"></i> الرئيسية</a>
+                <a href="#products" class="nav-link" data-nav="products"><i class="fa-solid fa-box-open"></i> المنتجات</a>
+                <a href="#videos" class="nav-link" data-nav="videos"><i class="fa-solid fa-circle-play text-gold"></i> الفيديوهات</a>
+                <a href="#cart" class="nav-link" data-nav="cart">
+                    <i class="fa-solid fa-cart-shopping"></i> السلة
+                    <span id="cartBadge" class="cart-badge" style="display: none;">0</span>
+                </a>
+                <a href="#admin" class="nav-link admin-only-link" data-nav="admin" id="adminDashboardTab" style="display: none;"><i class="fa-solid fa-sliders"></i> لوحة التحكم والبيانات</a>
+                <button class="nav-admin-btn" id="adminAuthBtn"><i class="fa-solid fa-user-lock"></i> دخول المدير</button>
+            </nav>
+
+            <button class="mobile-toggle" id="mobileToggle" aria-label="قائمة التصفح">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content Sections -->
+    <main>
+
+        <!-- Home Section -->
+        <section id="home" class="section home-section active-section">
+            <div class="container">
+                <div class="hero-card hero-animated-slider">
+                    <!-- Animated Background Slider Images -->
+                    <div class="hero-slider-bg">
+                        <div class="hero-slide active" style="background-image: url('rockland_03.jpg');"></div>
+                        <div class="hero-slide" style="background-image: url('cotton8_c1.jpg');"></div>
+                        <div class="hero-slide" style="background-image: url('cotton_7_beige.jpg');"></div>
+                        <div class="hero-slide" style="background-image: url('kids_bedding_1.jpg');"></div>
+                        <div class="hero-slider-overlay"></div>
+                    </div>
+
+                    <!-- Floating Content Over Moving Background -->
+                    <div class="hero-content">
+                        <div class="hero-avatar-wrapper">
+                            <div class="hero-avatar">
+                                <img src="logo.jpg" alt="Home Textile Online Logo">
+                            </div>
+                        </div>
+
+                        <div class="hero-info">
+                            <div class="brand-header-flex">
+                                <h1 class="brand-title">أهلاً بكم في <span class="highlight">Home Textile Online</span></h1>
+                                <!-- Social Media Badges -->
+                                <div class="social-badges-header">
+                                    <a href="https://www.facebook.com/AnaKhlyl/?locale=ar_AR" target="_blank" rel="noopener noreferrer" class="social-badge facebook" title="فيسبوك">
+                                        <i class="fa-brands fa-facebook-f"></i>
+                                    </a>
+                                    <a href="https://www.instagram.com/home_textile.online?igsh=bmQ4b2J5MGtuNGs0" target="_blank" rel="noopener noreferrer" class="social-badge instagram" title="انستغرام">
+                                        <i class="fa-brands fa-instagram"></i>
+                                    </a>
+                                    <a href="https://wa.me/972598995690" target="_blank" rel="noopener noreferrer" class="social-badge whatsapp" title="واتساب">
+                                        <i class="fa-brands fa-whatsapp"></i>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <p class="brand-subtitle">وجهتكم الأولى لأفخم وأجود أنواع الشراشف وأطقم الأسرة والمفروشات المودرن بأعلى خامات الراحة والأناقة.</p>
+                            
+                            <div class="bio-box">
+                                <p><i class="fa-solid fa-quote-right quote-icon"></i> <strong>أول بيت… لازم يبدأ بأجمل اختيار. 🤍💍</strong> نسعى دائماً لتوفير أرقى التصاميم وأفضل الخامات التي تمنح غرفة نومك لمسة دافئة وفاخرة. تواصل معنا مباشرة واستمتع بتجربة تسوق سهلة ومريحة أونلاين.</p>
+                            </div>
+
+                            <!-- Quick Navigation CTA Buttons -->
+                            <div class="hero-cta-buttons">
+                                <a href="#products" class="btn btn-primary btn-lg hero-goto-btn" onclick="navigateToSection('products')">
+                                    <i class="fa-solid fa-box-open"></i> تصفح تشكيلة المنتجات
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide Dots -->
+                    <div class="hero-slider-dots" id="heroSliderDots">
+                        <span class="dot active" onclick="switchHeroSlide(0)"></span>
+                        <span class="dot" onclick="switchHeroSlide(1)"></span>
+                        <span class="dot" onclick="switchHeroSlide(2)"></span>
+                        <span class="dot" onclick="switchHeroSlide(3)"></span>
+                    </div>
+                </div>
+
+                <!-- Featured Products Grid directly on Home Page under buttons -->
+                <div class="home-products-section">
+                    <div class="section-header">
+                        <div>
+                            <h2><i class="fa-solid fa-fire text-gold"></i> المنتجات والأطقم المميزة</h2>
+                            <p>أرقى التشكيلات لشراشف الأسرة والمفروشات الفاخرة</p>
+                        </div>
+                        <a href="#products" class="btn btn-secondary" onclick="navigateToSection('products')">
+                            عرض جميع المنتجات <i class="fa-solid fa-arrow-left"></i>
+                        </a>
+                    </div>
+                    <div class="products-grid" id="homeFeaturedProductsGrid">
+                        <!-- Rendered dynamically by JS -->
+                    </div>
+                </div>
+
+                <!-- Quick Stats / Highlights -->
+                <div class="features-grid" style="margin-top: 40px;">
+                    <div class="feature-card">
+                        <i class="fa-solid fa-award feature-icon"></i>
+                        <h4>جودة عالية وخامات ممتازة</h4>
+                        <p>قطن ناعم 100% وألوان ثابتة تدوم طويلاً.</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fa-solid fa-truck-fast feature-icon"></i>
+                        <h4>توصيل سريع ولجميع المناطق</h4>
+                        <p>توصيل متوفر للداخل المحتل ولجميع مناطق فلسطين (تختلف أسعار التوصيل حسب المنطقة).</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fa-solid fa-headset feature-icon"></i>
+                        <h4>طلب ميسر عبر الواتساب</h4>
+                        <p>اطلب بنقرة زر واحدة وسيصلك المنتج بأسرع وقت.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Products Section -->
+        <section id="products" class="section products-section active-section">
+            <div class="container">
+                <div class="section-header">
+                    <div>
+                        <h2><i class="fa-solid fa-sparkles"></i> تشكيلة المنتجات والشراشف</h2>
+                        <p>تصفح أحدث المفروشات واطلب مباشره عبر الواتساب</p>
+                    </div>
+                </div>
+
+                <!-- Category Filter Tabs -->
+                <div class="category-tabs" id="categoryTabs">
+                    <button class="category-btn active" data-category="all" onclick="filterProductsCategory('all', this)">
+                        <i class="fa-solid fa-border-all"></i> جميع المنتجات
+                    </button>
+                    <button class="category-btn" data-category="bridal" onclick="filterProductsCategory('bridal', this)">
+                        <i class="fa-solid fa-crown text-gold"></i> قسم عرايسي 💍
+                    </button>
+                    <button class="category-btn" data-category="kids" onclick="filterProductsCategory('kids', this)">
+                        <i class="fa-solid fa-baby-carriage"></i> شراشف أطفال 🧸
+                    </button>
+                    <button class="category-btn" data-category="general" onclick="filterProductsCategory('general', this)">
+                        <i class="fa-solid fa-bed"></i> أطقم ومفروشات عامة
+                    </button>
+                </div>
+
+                <!-- Product Grid -->
+                <div class="products-grid" id="productsGrid">
+                    <!-- Products will be generated by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Cart Section -->
+        <section id="cart" class="section cart-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2><i class="fa-solid fa-cart-shopping"></i> سلة المشتريات</h2>
+                </div>
+
+                <div id="cartContent">
+                    <!-- Cart items will be loaded here -->
+                </div>
+
+                <div id="cartEmpty" style="display: none; text-align: center; padding: 60px 20px;">
+                    <i class="fa-solid fa-cart-shopping" style="font-size: 4rem; color: var(--text-muted); margin-bottom: 20px;"></i>
+                    <h3 style="color: var(--text-muted);">السلة فارغة</h3>
+                    <p style="color: var(--text-muted); margin-bottom: 20px;">لم تقم بإضافة أي منتجات للسلة بعد</p>
+                    <a href="#products" class="btn btn-primary">
+                        <i class="fa-solid fa-box-open"></i> تصفح المنتجات
+                    </a>
+                </div>
+
+                <div id="cartSummary" style="display: none; margin-top: 30px; padding: 20px; background: var(--bg-card); border-radius: var(--radius-md); border: 1px solid var(--border-color);">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <h3>المجموع الكلي:</h3>
+                        <span id="cartTotal" style="font-size: 1.5rem; font-weight: 700; color: var(--primary-color);">0 شيكل</span>
+                    </div>
+                    <button id="cartCheckoutBtn" class="btn btn-whatsapp btn-block btn-large">
+                        <i class="fa-brands fa-whatsapp"></i> إرسال الطلب عبر الواتساب
+                    </button>
+                    <button id="clearCartBtn" class="btn btn-secondary btn-block" style="margin-top: 10px;">
+                        <i class="fa-solid fa-trash"></i> إفراغ السلة
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Videos Section -->
+        <section id="videos" class="section videos-section">
+            <div class="container">
+                <div class="section-header">
+                    <div>
+                        <h2><i class="fa-solid fa-circle-play text-gold"></i> قسم استعراض الفيديوهات المباشرة</h2>
+                        <p>شاهد تصوير حقيقي واستعراض لملمس وخامات أطقم المفروشات والشراشف</p>
+                    </div>
+                </div>
+
+                <!-- Videos Grid -->
+                <div class="videos-grid" id="videosGrid">
+                    <!-- Videos will be generated by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Admin Control Panel Section (Only visible for logged-in Admin) -->
+        <section id="admin" class="section admin-section">
+            <div class="container">
+                <div class="admin-welcome-card">
+                    <div class="admin-header">
+                        <h2><i class="fa-solid fa-user-gear"></i> لوحة تحكم مدير المتجر</h2>
+                        <p>مرحباً بك! هذه القائمة مخصصة لك فقط للتحكم الكامل بإضافة وتعديل المنتجات والفيديوهات.</p>
+                    </div>
+                    <div class="admin-quick-actions">
+                        <button class="btn btn-primary btn-lg" id="openAddProductBtn">
+                            <i class="fa-solid fa-plus-circle"></i> إضافة منتج / شرشف جديد
+                        </button>
+                        <button class="btn btn-primary btn-lg" id="openAddCategoryBtn">
+                            <i class="fa-solid fa-folder-plus"></i> إضافة قسم جديد
+                        </button>
+                        <button class="btn btn-secondary btn-lg" id="openAddVideoBtn">
+                            <i class="fa-solid fa-video"></i> إضافة فيديو جديد
+                        </button>
+                        <button class="btn btn-secondary btn-lg" id="exportBackupBtn">
+                            <i class="fa-solid fa-download"></i> تحميل نسخة احتياطية للمنتجات
+                        </button>
+                        <label for="importBackupInput" class="btn btn-primary btn-lg" style="margin:0; cursor:pointer;">
+                            <i class="fa-solid fa-upload"></i> رفع واسترجاع المنتجات
+                            <input type="file" id="importBackupInput" accept=".json" style="display:none;">
+                        </label>
+                    </div>
+                </div>
+
+                <div class="admin-stats-overview">
+                    <div class="admin-stat-card">
+                        <i class="fa-solid fa-eye text-gold"></i>
+                        <div>
+                            <h3 id="adminVisitorCount">0</h3>
+                            <span>عدد زيارات/مشاهدات الموقع</span>
+                        </div>
+                    </div>
+                    <div class="admin-stat-card">
+                        <i class="fa-solid fa-boxes-stacked"></i>
+                        <div>
+                            <h3 id="adminProdCount">0</h3>
+                            <span>إجمالي المنتجات المسجلة</span>
+                        </div>
+                    </div>
+                    <div class="admin-stat-card">
+                        <i class="fa-solid fa-clapperboard"></i>
+                        <div>
+                            <h3 id="adminVidCount">0</h3>
+                            <span>إجمالي الفيديوهات</span>
+                        </div>
+                    </div>
+                    <div class="admin-stat-card">
+                        <i class="fa-brands fa-whatsapp text-whatsapp"></i>
+                        <div>
+                            <h3 id="adminOrderClickCount">0</h3>
+                            <span>طلبات نقرات الواتساب</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-container">
+            <p>&copy; 2026 <strong>Home Textile Online</strong>. جميع الحقوق محفوظة.</p>
+            <div class="footer-socials">
+                <a href="https://www.facebook.com/AnaKhlyl/?locale=ar_AR" target="_blank"><i class="fa-brands fa-facebook"></i></a>
+                <a href="https://www.instagram.com/home_textile.online?igsh=bmQ4b2J5MGtuNGs0" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+                <a href="https://wa.me/972598995690" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL: Order Form via WhatsApp -->
+    <div class="modal-overlay" id="orderModal">
+        <div class="modal-card">
+            <button class="modal-close" id="closeOrderModal">&times;</button>
+            <div class="modal-header">
+                <h3><i class="fa-brands fa-whatsapp text-whatsapp"></i> إتمام الطلب عبر الواتساب</h3>
+                <p>يرجى تعبئة التفاصيل أدناه لإرسال الطلب مباشرة</p>
+            </div>
+
+            <div class="selected-product-summary">
+                <img id="orderModalProdImg" src="" alt="صورة المنتج">
+                <div>
+                    <h4 id="orderModalProdTitle">اسم المنتج</h4>
+                    <div class="modal-price-tag" id="orderModalProdPrice">السعر</div>
+                    <small id="orderModalProdCode">رقم المنتج: #</small>
+                </div>
+            </div>
+
+            <form id="orderForm" class="modal-form">
+                <div class="form-group">
+                    <label for="custName"><i class="fa-solid fa-user"></i> اسمك الكامل:</label>
+                    <input type="text" id="custName" required placeholder="أدخل اسمك الكريم">
+                </div>
+
+                <div class="form-group">
+                    <label for="custPhone"><i class="fa-solid fa-phone"></i> رقم الهاتف / التليفون:</label>
+                    <input type="tel" id="custPhone" required placeholder="مثال: 059XXXXXXX">
+                </div>
+
+                <div class="form-group">
+                    <label for="custQty"><i class="fa-solid fa-layer-group"></i> الكمية المطلوبة:</label>
+                    <input type="number" id="custQty" value="1" min="1" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="custRegion"><i class="fa-solid fa-truck-ramp-box"></i> منطقة التوصيل:</label>
+                    <select id="custRegion" required style="width: 100%; padding: 12px; border: 1px solid var(--border-color); border-radius: var(--radius-sm); font-family: var(--font-family); font-size: 1rem;">
+                        <option value="الداخل المحتل">الداخل المحتل (تختلف تسعيرة التوصيل)</option>
+                        <option value="الضفة الغربية">مناطق الضفة الغربية (تختلف تسعيرة التوصيل)</option>
+                        <option value="القدس">القدس وضواحيها (تختلف تسعيرة التوصيل)</option>
+                        <option value="قطاع غزة">قطاع غزة (تختلف تسعيرة التوصيل)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="custAddress"><i class="fa-solid fa-location-dot"></i> العنوان التفصيلي:</label>
+                    <textarea id="custAddress" rows="3" required placeholder="المدينة، الشارع، المعالم القريبة..."></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-whatsapp btn-block">
+                    <i class="fa-brands fa-whatsapp"></i> إرسال الطلب الآن إلى الواتساب
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: Add New Product -->
+    <div class="modal-overlay" id="addProductModal">
+        <div class="modal-card">
+            <button class="modal-close" id="closeAddProductModal">&times;</button>
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-plus-circle"></i> إضافة منتج جديد</h3>
+                <p>قم بتعبئة بيانات الشرشف / المنتج ليظهر في المتجر</p>
+            </div>
+
+            <form id="addProductForm" class="modal-form">
+                <div class="form-group">
+                    <label for="newProdTitle">اسم المنتج / الشرشف:</label>
+                    <input type="text" id="newProdTitle" required placeholder="مثال: طقم شرشب سرير ميكروفايبر فاخر">
+                </div>
+
+                <div class="form-group">
+                    <label for="newProdCategory">قسم المنتج:</label>
+                    <select id="newProdCategory" class="form-select-stylish">
+                        <option value="bridal">قسم عرايسي 💍</option>
+                        <option value="kids">شراشف أطفال 🧸</option>
+                        <option value="general" selected>أطقم ومفروشات عامة 🛏️</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="newProdCode">رقم / كود المنتج:</label>
+                    <input type="text" id="newProdCode" required placeholder="مثال: HT-101">
+                </div>
+
+                <div class="form-group">
+                    <label for="newProdPrice">السعر (شيكل / د.أ):</label>
+                    <input type="text" id="newProdPrice" required placeholder="مثال: 120 شيكل">
+                </div>
+
+                <div class="form-group highlight-upload-box">
+                    <label for="newProdFile" class="upload-label"><i class="fa-solid fa-photo-film text-gold"></i> اضغط هنا لاختيار صورة الشرشف من المعرض / الاستوديو:</label>
+                    <input type="file" id="newProdFile" accept="image/*" class="file-input-stylish">
+                    <div id="newProdPreview" class="image-preview-box" style="display:none;"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="newProdDesc">تفاصيل ووصف المنتج:</label>
+                    <textarea id="newProdDesc" rows="3" required placeholder="القماش، القياسات، المحتويات..."></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">
+                    <i class="fa-solid fa-check"></i> حفظ وإضافة المنتج
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: Edit Product -->
+    <div class="modal-overlay" id="editProductModal">
+        <div class="modal-card">
+            <button class="modal-close" id="closeEditProductModal">&times;</button>
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-pen-to-square"></i> تعديل المنتج</h3>
+                <p>قم بتعديل بيانات أو سعر الشرشف / المنتج</p>
+            </div>
+
+            <form id="editProductForm" class="modal-form">
+                <input type="hidden" id="editProdId">
+                <input type="hidden" id="editProdImg">
+                <div class="form-group">
+                    <label for="editProdTitle">اسم المنتج / الشرشف:</label>
+                    <input type="text" id="editProdTitle" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="editProdCategory">قسم المنتج:</label>
+                    <select id="editProdCategory" class="form-select-stylish">
+                        <option value="bridal">قسم عرايسي 💍</option>
+                        <option value="kids">شراشف أطفال 🧸</option>
+                        <option value="general">أطقم ومفروشات عامة 🛏️</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="editProdCode">رقم / كود المنتج:</label>
+                    <input type="text" id="editProdCode" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="editProdPrice">السعر الجديد (شيكل / د.أ):</label>
+                    <input type="text" id="editProdPrice" required>
+                </div>
+
+                <div class="form-group highlight-upload-box">
+                    <label for="editProdFile" class="upload-label"><i class="fa-solid fa-photo-film text-gold"></i> تغيير صورة الشرشف من المعرض / الاستوديو:</label>
+                    <input type="file" id="editProdFile" accept="image/*" class="file-input-stylish">
+                    <div id="editProdPreview" class="image-preview-box" style="display:none;"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="editProdDesc">تفاصيل ووصف المنتج:</label>
+                    <textarea id="editProdDesc" rows="3" required></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">
+                    <i class="fa-solid fa-floppy-disk"></i> حفظ التعديلات
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: Add New Video -->
+    <div class="modal-overlay" id="addVideoModal">
+        <div class="modal-card">
+            <button class="modal-close" id="closeAddVideoModal">&times;</button>
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-video"></i> إضافة فيديو منتج جديد</h3>
+                <p>أدخل بيانات الفيديو للعرّض في قسم الفيديوهات</p>
+            </div>
+
+            <form id="addVideoForm" class="modal-form">
+                <div class="form-group">
+                    <label for="newVidTitle">عنوان الفيديو / اسم المنتج:</label>
+                    <input type="text" id="newVidTitle" required placeholder="مثال: استعراض ملمس شرشف المخمل الملكي">
+                </div>
+
+                <div class="form-group">
+                    <label for="newVidCode">رقم المنتج المرتبط:</label>
+                    <input type="text" id="newVidCode" required placeholder="مثال: HT-102">
+                </div>
+
+                <div class="form-group highlight-upload-box">
+                    <label for="newVidFile" class="upload-label"><i class="fa-solid fa-file-video text-gold"></i> اختر ملف فيديو من الجوال / الجهاز (MP4):</label>
+                    <input type="file" id="newVidFile" accept="video/*" class="file-input-stylish">
+                </div>
+
+                <div class="form-group">
+                    <label for="newVidUrl">أو أدخل رابط الفيديو (يوتيوب / فيسبوك / انستغرام / MP4):</label>
+                    <input type="text" id="newVidUrl" placeholder="https://www.youtube.com/watch?v=... أو رابط مباشر">
+                </div>
+
+                <div class="form-group">
+                    <label for="newVidDesc">تفاصيل وملاحظات الفيديو:</label>
+                    <textarea id="newVidDesc" rows="3" required placeholder="وصف الجودة، الألوان المتوفرة في الفيديو..."></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-secondary btn-block">
+                    <i class="fa-solid fa-check"></i> حفظ وإضافة الفيديو
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: Add New Category -->
+    <div class="modal-overlay" id="addCategoryModal">
+        <div class="modal-card">
+            <button class="modal-close" id="closeAddCategoryModal">&times;</button>
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-folder-plus text-gold"></i> إضافة وقائمة الأقسام</h3>
+                <p>أدخل اسم القسم الجديد الذي سيظهر في فلاتر المنتجات وقوائم الإضافة</p>
+            </div>
+
+            <form id="addCategoryForm" class="modal-form">
+                <div class="form-group">
+                    <label for="newCategoryName"><i class="fa-solid fa-tag"></i> اسم القسم الجديد:</label>
+                    <input type="text" id="newCategoryName" required placeholder="مثال: قسم شراشف صيفية ☀️ أو مناشف حمام 🧼">
+                </div>
+
+                <div class="form-group">
+                    <label for="newCategoryIcon"><i class="fa-solid fa-icons"></i> رمز تعبيري / إيموجي للقسم (اختياري):</label>
+                    <input type="text" id="newCategoryIcon" placeholder="مثال: ✨ أو 👑 أو 🧸">
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">
+                    <i class="fa-solid fa-plus"></i> حفظ وإنشاء القسم
+                </button>
+            </form>
+
+            <div class="categories-manage-box" style="margin-top: 25px; border-top: 1px solid var(--border-color); padding-top: 15px;">
+                <h4 style="margin-bottom: 12px; font-size: 1rem; color: var(--primary-color);"><i class="fa-solid fa-list-check text-gold"></i> الأقسام المتاحة حالياً:</h4>
+                <div id="manageCategoriesList" style="display: flex; flex-wrap: wrap; gap: 8px;">
+                    <!-- Dynamically rendered -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: Admin Login -->
+    <div class="modal-overlay" id="loginModal">
+        <div class="modal-card">
+            <button class="modal-close" id="closeLoginModal">&times;</button>
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-lock text-gold"></i> تسجيل دخول المدير</h3>
+                <p>قم بتسجيل الدخول لتصل لإمكانية إضافة وحذف المنتجات والفيديوهات</p>
+            </div>
+
+            <form id="loginForm" class="modal-form">
+                <div class="form-group">
+                    <label for="adminEmail"><i class="fa-solid fa-envelope"></i> البريد / الاسم:</label>
+                    <input type="text" id="adminEmail" required placeholder="أدخل اسم المستخدم أو البريد">
+                </div>
+
+                <div class="form-group">
+                    <label for="adminPassword"><i class="fa-solid fa-key"></i> كلمة السر:</label>
+                    <input type="password" id="adminPassword" required placeholder="أدخل كلمة السر">
+                </div>
+
+                <div id="loginErrorMsg" class="error-msg" style="display: none;">البريد أو كلمة السر غير صحيحة!</div>
+
+                <button type="submit" class="btn btn-primary btn-block">
+                    <i class="fa-solid fa-right-to-bracket"></i> تسجيل الدخول
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main JavaScript File -->
+    <script src="script.js"></script>
+</body>
+</html>

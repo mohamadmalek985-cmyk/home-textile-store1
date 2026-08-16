@@ -1,0 +1,12 @@
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# 1. Check if the User-Agent is a popular social media crawler or bot
+RewriteCond %{HTTP_USER_AGENT} (facebookexternalhit|Facebot|facebookcatalog|Twitterbot|Pinterest|LinkedInBot|WhatsApp|TelegramBot|Discordbot) [NC]
+
+# 2. Check if they are requesting product.html
+RewriteCond %{REQUEST_URI} product\.html$
+
+# 3. Silently route the request to crawler_metadata.php preserving query parameters
+RewriteRule ^(.*)product\.html$ crawler_metadata.php [L,QSA]
+</IfModule>
